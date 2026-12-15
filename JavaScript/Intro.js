@@ -109,3 +109,382 @@ const arr = [1, 2];
 arr.push(3);
 console.log(arr); //Expected [1,2,3] Actual: [1,2,3]
 
+// Part B: Write a function (45 min). Write classifyTicket(ticket) that returns a string:
+
+// "urgent" if priority is 1 or 2
+// "normal" if priority is 3 or 4
+// "low" for any other valid number
+// "invalid" if priority isn't a number, or the ticket itself is missing
+
+// Decide for yourself what should count as invalid, and write that decision in a comment. Then write a test table (an array of { input, expected }) and a loop that runs them all and prints pass or fail.
+
+// Acceptance criteria:
+
+// Journal has predictions written before outputs, plus a one-line explanation for each mismatch
+// classifyTicket has at least 8 tests, covering "2" (string), NaN, undefined, null, 0, a negative number, and an n-style boundary like 2 and 3
+// Expected values were written before you ran them
+// Every test passes, or you can explain why one failing is correct
+
+
+function classifyTicket(tickets){
+  var ticket_report = ""
+  for (let x = 0; x < tickets.length; x++ ){
+    // console.log(tickets[x].priority)
+    if (tickets[x].priority == 1 || tickets[x].priority == 2){
+      ticket_report += `ID ${tickets[x].id}: Urgent\n`
+    }
+    else if (tickets[x].priority == 3 || tickets[x].priority == 4){
+       ticket_report += `ID ${tickets[x].id}: Normal\n`
+    }
+    else if (tickets[x].priority > 4){
+       ticket_report += `ID ${tickets[x].id}: Low\n`
+    }
+    //What is decided as 'Invalid is based on whether the value for the key is null or is not a number by checking whether the type of data is a "number and checking whether " if the priority is less than or equal to 0 '
+    else if (tickets[x].priority == null || !((typeof priority === "number") && (!Number.isNaN(tickets[x].priority)))|| tickets[x].priority <= 0 ) {
+       ticket_report += `ID ${tickets[x].id}: Invalid\n`
+    }
+  }
+  return ticket_report
+}
+
+/**
+ classifyTicket has at least 8 tests:
+ Covering "2" (string)
+ */
+const tickets1 = [{
+  id: 1,
+  priority: 3
+},
+ {
+   id: 2,
+   priority: "5"
+   
+ },
+ {
+   id:3,
+   priority:1
+   
+ },
+ {
+   id:4,
+   priority:1
+ },
+{
+  id:5,
+  priority:4
+}
+]
+console.log('Test 1')
+console.log(classifyTicket(tickets1))
+//Expected:
+// ID 1: Normal
+// ID 2: Low
+// ID 3: Urgent
+// ID 4: Urgent
+// ID 5: Normal
+//Actual:
+// ID 1: Normal
+// ID 2: Low
+// ID 3: Urgent
+// ID 4: Urgent
+// ID 5: Normal
+
+// Priority is NaN
+const tickets2 = [{
+  id: 1,
+  priority: 3
+},
+ {
+   id: 2,
+   priority: 2
+   
+ },
+ {
+   id:3,
+   priority:1
+   
+ },
+ {
+   id:4,
+   priority:'abc'
+ },
+{
+  id:5,
+  priority:4
+}]
+//Expected:
+// ID 1: Normal
+// ID 2: Urgent 
+// ID 3: Urgent
+// ID 4: Invalid 
+// ID 5: Normal
+//Actual:
+// ID 1: Normal
+// ID 2: Urgent 
+// ID 3: Urgent
+// ID 4: Invalid
+// ID 5: Normal
+console.log('Test 2')
+console.log(classifyTicket(tickets2))
+//  Priority is undefined
+var priority;
+const tickets3 = [{
+  id: 1,
+  priority: 3
+},
+ {
+   id: 2,
+   priority: 2
+   
+ },
+ {
+   id:3,
+   priority:1
+   
+ },
+ {
+   id:4,
+   priority:1
+ },
+{
+  id:5,
+  priority:priority
+}]
+console.log('Test 3')
+console.log(classifyTicket(tickets3))
+//Expected:
+// ID 1: Normal
+// ID 2: Low
+// ID 3: Urgent
+// ID 4: Urgent
+// ID 5: Invalid
+//Actual:
+// ID 1: Normal
+// ID 2: Low
+// ID 3: Urgent
+// ID 4: Urgent
+// ID 5: Invalid 
+//  Priority is null, 
+const tickets4 = [{
+  id: 1,
+  priority: 3
+},
+ {
+   id: 2,
+   priority: 4
+   
+ },
+ {
+   id:3,
+   priority:1
+   
+ },
+ {
+   id:4,
+   priority:1
+ },
+{
+  id:5,
+  priority:null
+}]
+//Expected:
+// ID 1: Normal
+// ID 2: Low
+// ID 3: Urgent
+// ID 4: Urgent
+// ID 5: Invalid
+//Actual:
+// ID 1: Normal
+// ID 2: Low
+// ID 3: Urgent
+// ID 4: Urgent
+// ID 5: Invalid 
+console.log('Test 4')
+console.log(classifyTicket(tickets4))
+//  Priority is 0,
+const tickets5 = [{
+  id: 1,
+  priority: 3
+},
+ {
+   id: 2,
+   priority: 0
+   
+ },
+ {
+   id:3,
+   priority:1
+   
+ },
+ {
+   id:4,
+   priority:1
+ },
+{
+  id:5,
+  priority:4
+}]
+//Expected:
+// ID 1: Normal
+// ID 2: Invalid
+// ID 3: Urgent
+// ID 4: Urgent
+// ID 5: Normal
+//Actual:
+// ID 1: Normal
+// ID 2: Invalid
+// ID 3: Urgent
+// ID 4: Urgent
+// ID 5: Normal
+console.log('Test 5')
+console.log(classifyTicket(tickets5))
+//  A negative number,
+const tickets6 = [{
+  id: 1,
+  priority: 3
+},
+ {
+   id: 2,
+   priority: -5
+   
+ },
+ {
+   id:3,
+   priority:1
+   
+ },
+ {
+   id:4,
+   priority:1
+ },
+{
+  id:5,
+  priority:4
+}]
+//Expected:
+// ID 1: Normal
+// ID 2: Invalid 
+// ID 3: Urgent
+// ID 4: Urgent
+// ID 5: Normal
+//Actual:
+// ID 1: Normal
+// ID 2: Invalid 
+// ID 3: Urgent
+// ID 4: Urgent
+// ID 5: Normal
+console.log('Test 6')
+console.log(classifyTicket(tickets6))
+//  An n-style boundary like 2 and 3
+const tickets7 = [{
+  id: 1,
+  priority: 3
+},
+ {
+   id: 2,
+   priority: 4
+   
+ },
+ {
+   id:3,
+   priority:2
+   
+ },
+ {
+   id:4,
+   priority:1
+ },
+{
+  id:5,
+  priority:4
+}
+]
+//Expected:
+// ID 1: Normal
+// ID 2: Low
+// ID 3: Urgent
+// ID 4: Urgent
+// ID 5: Normal
+//Actual:
+// ID 1: Normal
+// ID 2: Low
+// ID 3: Urgent
+// ID 4: Urgent
+// ID 5: Normal
+console.log('Test 7')
+console.log(classifyTicket(tickets7))
+
+//Float as priority (Edge Question:Should priority be a range between 1 and 2 for Urgent or exact values one/two strictly for urgent )
+const tickets8 = [{
+  id: 1,
+  priority: 3
+},
+ {
+   id: 2,
+   priority: 4
+   
+ },
+ {
+   id:3,
+   priority:2
+   
+ },
+ {
+   id:4,
+   priority:1.5
+ },
+{
+  id:5,
+  priority:4
+}
+]
+//Expected:
+// ID 1: Normal
+// ID 2: Low
+// ID 3: Urgent
+// ID 4: Invalid
+// ID 5: Normal
+//Actual:
+// ID 1: Normal
+// ID 2: Low
+// ID 3: Urgent
+// ID 4: Invalid
+// ID 5: Normal
+console.log('Test 8')
+console.log(classifyTicket(tickets8))
+
+
+tests = [
+  {name: "Covering '2' (string) Test",
+  input: tickets1,
+  expected: "ID 1: Normal\nID 2: Low\nID 3: Urgent\nID 4: Urgent\nID 5: Normal\n"},
+    {name: "Priority is NaN Test",
+  input: tickets2,
+  expected: "ID 1: Normal\nID 2: Urgent\nID 3: Urgent\nID 4: Invalid\nID 5: Normal\n"},
+    {name: "Priority Is Undefined Test",
+  input: tickets3,
+  expected: "ID 1: Normal\nID 2: Urgent\nID 3: Urgent\nID 4: Urgent\nID 5: Invalid\n"},
+    {name: "Priority Is Null Test",
+  input: tickets4,
+  expected: "ID 1: Normal\nID 2: Normal\nID 3: Urgent\nID 4: Urgent\nID 5: Invalid\n"},
+    {name: "Priority Is 0 Test",
+  input: tickets5,
+  expected: "ID 1: Normal\nID 2: Invalid\nID 3: Urgent\nID 4: Urgent\nID 5: Normal\n"},
+    {name: "Negative Number Test",
+  input: tickets6,
+  expected: "ID 1: Normal\nID 2: Invalid\nID 3: Urgent\nID 4: Urgent\nID 5: Normal\n" },
+    {name: " N-style Boundary (Like 2 and 3) Test",
+  input: tickets7,
+  expected: "ID 1: Normal\nID 2: Normal\nID 3: Urgent\nID 4: Urgent\nID 5: Normal\n" },
+    {name: "Float As Priority",
+  input: tickets8,
+  expected: "ID 1: Normal\nID 2: Normal\nID 3: Urgent\nID 4: Invalid\nID 5: Normal\n"},
+]
+for (let x = 0; x < tests.length; x++){
+  var actualResults = classifyTicket(tests[x].input)
+  if ( actualResults === tests[x].expected ){
+    console.log(`${tests[x].name} passed`)
+  }
+  else {console.log(`${tests[x].name}Test Failed\nYour Input:\n${actualResults}\nExpected Output\n${tests[x].expected}`)}
+
+}
