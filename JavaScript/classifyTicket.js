@@ -1,6 +1,6 @@
 //1. Rewrite classifyTicket(ticket) to take one ticket and return "urgent", "normal", "low" or "invalid".
 function classifyTicket(tickets){
-   if (!tickets || !typeof tickets === "object"){
+   if (!tickets || !(typeof tickets === "object")){
       return 'Invalid Object For Function'
    }
 
@@ -151,3 +151,5 @@ for (let x = 0; x < tests.length; x++){
  * Expected Output: Invalid 
  * Actual Output: Invalid
  */
+
+console.log(Number(""),0 == null)

@@ -524,3 +524,5 @@ for (let x = 0; x < tests.length; x++){
 // Non-integer numbers (1.5, 2.5, 3.1): Your comment asks whether priority should allow ranges/floats or only exact integers/valid numbers; your current code neither accepts 1.5 as urgent nor explicitly marks it Invalid.
 
 //My check does account for this can ensures the float is invalid
+
+console.log(Number(""),0 == null)
