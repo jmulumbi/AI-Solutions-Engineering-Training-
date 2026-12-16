@@ -1,15 +1,15 @@
 //1. Rewrite classifyTicket(ticket) to take one ticket and return "urgent", "normal", "low" or "invalid".
-function classifyTicket(tickets){
-   if (!tickets || !(typeof tickets === "object")){
-      return 'Invalid Object For Function'
+function classifyTicket(ticket){
+   if (!ticket || !(typeof ticket === "object")){
+      return 'invalid'
    }
 
-   const p = tickets.priority
+   const p = ticket.priority
 
-    if (!Number.isInteger(p)|| p <= 0 ) { return "Invalid" }
-    if (p === 1 || p === 2){ return "Urgent" }
-    if (p === 3 || p === 4){ return "Normal" }
-    return "Low"
+    if (!Number.isInteger(p)|| p <= 0 ) { return "invalid" }
+    if (p === 1 || p === 2){ return "urgent" }
+    if (p === 3 || p === 4){ return "normal" }
+    return "low"
 
 }
 
@@ -21,75 +21,139 @@ const tests = [
     {
         name: "Ugrent Test",
         input: { id: 1, priority: 1 },
-        expected: "Urgent"
+        expected: "urgent"
     
     },
     {
         name: " Normal Test",
         input: { id: 2, priority: 3 },
-        expected: "Normal"
+        expected: "normal"
     
     },
     {
         name: " Low Test",
         input: { id: 3, priority: 7 },
-        expected: "Low"
+        expected: "low"
     
     },
     {
         name: " Negative test",
         input: { id: 3, priority: -1 },
-        expected: "Invalid"
+        expected: "invalid"
     
     },
     {
         name: " String Not A Number Test",
         input: { id: 4, priority: "2" },
-        expected: "Invalid"
+        expected: "invalid"
     
     },
     {
         name: " Float Number Test",
         input: { id: 4, priority: 2.5 },
-        expected: "Invalid"
+        expected: "invalid"
     
     },
     {
         name: "Undefined Test",
         input: undefined,
-        expected: "Invalid Object For Function"
+        expected: "invalid"
     
     },
     {
         name: "Null Test",
         input: { id: 4, priority: null },
-        expected: "Invalid"
+        expected: "invalid"
     
     },
     {
         name: "NaN Test (String)",
         input: { id: 4, priority: "abc" },
-        expected: "Invalid"
+        expected: "invalid"
     
     },
     {
         name: "Boolean Test",
         input: { id: 4, priority: true },
-        expected: "Invalid"
+        expected: "invalid"
     
     },
     {
         name: "Infinity Test",
         input: { id: 4, priority: Infinity },
-        expected: "Invalid"
+        expected: "invalid"
     
     },
         {
         name: "Array Test",
         input: { id: 4, priority: [] },
-        expected: "Invalid"
+        expected: "invalid"
+    
+    },
+    {
+        name: "0 Test",
+        input: { id: 4, priority: 0 },
+        expected: "invalid"
+    
+    },
+    {
+        name: "5 Priority Test",
+        input: { id: 4, priority: 5 },
+        expected: "low"
+    
+    },
+    {
+        name: "100 Priority Test",
+        input: { id: 4, priority: 100 },
+        expected: "low"
+    
+    },
+    {
+        name: "Literal NaN Priority Test",
+        input: { id: 4, priority: NaN},
+        expected: "invalid"
+    
+    },
+    {
+        name: "Null Test 2 Test",
+        input: null,
+        expected: "invalid"
+    
+    },
+    {
+        name: "No Priority Test",
+        input:{ id: 4} ,
+        expected: "invalid"
+    
+    },
+    {
+        name: "2 Boundary Priority Test",
+        input:{ priority: 2 },
+        expected: "urgent"
+    
+    },
+    {
+        name: "3 Boundary Priority Test",
+        input:{ priority: 3 },
+        expected: "normal"
+    
+    },
+        {
+        name: "4 Boundary Priority Test",
+        input:{ priority: 4 },
+        expected: "normal"
+    
+    },
+    {
+        name: "5 Boundary Priority Test",
+        input:{ priority: 5 },
+        expected: "low"
     
     }
+    
+
+    
+
 ]
 
 
@@ -104,16 +168,16 @@ for (let x = 0; x < tests.length; x++){
 }
 /**
  * Test 1
- * Expected Output: Urgent
- * Actual Output: Urgent
+ * Expected Output:"urgent
+ * Actual Output:"urgent
  * 
  * Test 2
- * Expected Output: Normal
- * Actual Output: Normal 
+ * Expected Output: normal
+ * Actual Output: normal 
  * 
  * Test 3
- * Expected Output: Low
- * Actual Output: Low
+ * Expected Output: low
+ * Actual Output: low
  * 
  * Test 4
  * Expected Output: Invalid 
@@ -128,8 +192,8 @@ for (let x = 0; x < tests.length; x++){
  * Actual Output: Invalid
  * 
  * Test 7
- * Expected Output: Invalid Object For Function
- * Actual Output: Invalid Object For Function
+ * Expected Output: invalid
+ * Actual Output: invalid
  * 
  * Test 8
  * Expected Output: Invalid 
@@ -152,4 +216,3 @@ for (let x = 0; x < tests.length; x++){
  * Actual Output: Invalid
  */
 
-console.log(Number(""),0 == null)
