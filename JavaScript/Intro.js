@@ -127,25 +127,31 @@ console.log(arr); //Expected [1,2,3] Actual: [1,2,3]
 
 
 function classifyTicket(tickets){
+   if (!Array.isArray(tickets)){
+      return 'Invalid Object For Function'
+   }
+
   var ticket_report = ""
   for (let x = 0; x < tickets.length; x++ ){
-    // console.log(tickets[x].priority)
-    if (tickets[x].priority == 1 || tickets[x].priority == 2){
-      ticket_report += `ID ${tickets[x].id}: Urgent\n`
+   const p = tickets[x].priority
+   const ticketId = tickets[x].id
+   //What is decided as 'Invalid is based on whether the value for the key is null or is not a number by checking whether the type of data is a "number and checking whether " if the priority is less than or equal to 0 '
+   if (p == null || typeof p !== "number" || !Number.isInteger(p)|| p <= 0 ) {
+       ticket_report += `ID ${ticketId}: Invalid\n`
     }
-    else if (tickets[x].priority == 3 || tickets[x].priority == 4){
-       ticket_report += `ID ${tickets[x].id}: Normal\n`
+    else if (p === 1 || p === 2){
+      ticket_report += `ID ${ticketId}: Urgent\n`
     }
-    else if (tickets[x].priority > 4){
-       ticket_report += `ID ${tickets[x].id}: Low\n`
+    else if (p === 3 || p === 4){
+       ticket_report += `ID ${ticketId}: Normal\n`
     }
-    //What is decided as 'Invalid is based on whether the value for the key is null or is not a number by checking whether the type of data is a "number and checking whether " if the priority is less than or equal to 0 '
-    else if (tickets[x].priority == null || !((typeof priority === "number") && (!Number.isNaN(tickets[x].priority)))|| tickets[x].priority <= 0 ) {
-       ticket_report += `ID ${tickets[x].id}: Invalid\n`
+    else{
+       ticket_report += `ID ${ticketId}: Low\n`
     }
   }
   return ticket_report
 }
+
 
 /**
  classifyTicket has at least 8 tests:
@@ -157,7 +163,7 @@ const tickets1 = [{
 },
  {
    id: 2,
-   priority: "5"
+   priority: "2"
    
  },
  {
@@ -457,7 +463,7 @@ console.log(classifyTicket(tickets8))
 tests = [
   {name: "Covering '2' (string) Test",
   input: tickets1,
-  expected: "ID 1: Normal\nID 2: Low\nID 3: Urgent\nID 4: Urgent\nID 5: Normal\n"},
+  expected: "ID 1: Normal\nID 2: Invalid\nID 3: Urgent\nID 4: Urgent\nID 5: Normal\n"},
     {name: "Priority is NaN Test",
   input: tickets2,
   expected: "ID 1: Normal\nID 2: Urgent\nID 3: Urgent\nID 4: Invalid\nID 5: Normal\n"},
@@ -488,3 +494,20 @@ for (let x = 0; x < tests.length; x++){
   else {console.log(`${tests[x].name}Test Failed\nYour Input:\n${actualResults}\nExpected Output\n${tests[x].expected}`)}
 
 }
+
+// Block 3: AI-assisted review (30 min)
+
+// Give your classifyTicket and tests to an AI tool:
+
+// "List edge cases my tests miss and any inputs that could break this function."
+
+// Then verify every claim by running it. Write down one suggestion that was valid, and one that was wrong or unnecessary, with proof.
+
+// One edge case that my code did not account for is that my tests does not account for whether my input 
+// is an array or not. I could add a check to see whether the input is an array or not. I could add a check in the beginning to see whether the object is an array
+
+//One edge case I think was wrong was 
+
+// Non-integer numbers (1.5, 2.5, 3.1): Your comment asks whether priority should allow ranges/floats or only exact integers/valid numbers; your current code neither accepts 1.5 as urgent nor explicitly marks it Invalid.
+
+//My check does account for this can ensures the float is invalid
