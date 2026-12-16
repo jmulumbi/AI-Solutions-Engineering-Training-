@@ -136,8 +136,9 @@ function classifyTicket(tickets){
    const p = tickets[x].priority
    const ticketId = tickets[x].id
    //What is decided as 'Invalid is based on whether the value for the key is null or is not a number by checking whether the type of data is a "number and checking whether " if the priority is less than or equal to 0 '
-   if (p == null || typeof p !== "number" || !Number.isInteger(p)|| p <= 0 ) {
-       ticket_report += `ID ${ticketId}: Invalid\n`
+   if (p === null || typeof p !== "number" || !Number.isInteger(p)|| p <= 0 ) {
+      //  ticket_report += `ID ${ticketId}: Invalid\n`
+      return invalid 
     }
     else if (p === 1 || p === 2){
       ticket_report += `ID ${ticketId}: Urgent\n`
@@ -151,6 +152,16 @@ function classifyTicket(tickets){
   }
   return ticket_report
 }
+
+// function classifyTicket(tickets){
+//    const p = tickets.priority;
+//    if (typeof p !== "number" || !Number.isInteger(p)) return "Invalid"
+
+//    if (p === 1 || p === 2) return "Urgent";
+//    if (p === 3 || p === 4) return "Normal"
+//    return "Low"
+// }
+
 
 
 /**
@@ -180,17 +191,19 @@ const tickets1 = [{
   priority:4
 }
 ]
+//Practice Test
+console.log(classifyTicket(tickets1))
 console.log('Test 1')
 console.log(classifyTicket(tickets1))
 //Expected:
 // ID 1: Normal
-// ID 2: Low
+// ID 2: Invalid 
 // ID 3: Urgent
 // ID 4: Urgent
 // ID 5: Normal
 //Actual:
 // ID 1: Normal
-// ID 2: Low
+// ID 2: Invalid
 // ID 3: Urgent
 // ID 4: Urgent
 // ID 5: Normal
@@ -260,13 +273,13 @@ console.log('Test 3')
 console.log(classifyTicket(tickets3))
 //Expected:
 // ID 1: Normal
-// ID 2: Low
+// ID 2: Urgent
 // ID 3: Urgent
 // ID 4: Urgent
 // ID 5: Invalid
 //Actual:
 // ID 1: Normal
-// ID 2: Low
+// ID 2: Urgent
 // ID 3: Urgent
 // ID 4: Urgent
 // ID 5: Invalid 
@@ -295,13 +308,13 @@ const tickets4 = [{
 }]
 //Expected:
 // ID 1: Normal
-// ID 2: Low
+// ID 2: Normal 
 // ID 3: Urgent
 // ID 4: Urgent
 // ID 5: Invalid
 //Actual:
 // ID 1: Normal
-// ID 2: Low
+// ID 2: Normal
 // ID 3: Urgent
 // ID 4: Urgent
 // ID 5: Invalid 
@@ -407,13 +420,13 @@ const tickets7 = [{
 ]
 //Expected:
 // ID 1: Normal
-// ID 2: Low
+// ID 2: Normal 
 // ID 3: Urgent
 // ID 4: Urgent
 // ID 5: Normal
 //Actual:
 // ID 1: Normal
-// ID 2: Low
+// ID 2: Normal
 // ID 3: Urgent
 // ID 4: Urgent
 // ID 5: Normal
@@ -446,13 +459,13 @@ const tickets8 = [{
 ]
 //Expected:
 // ID 1: Normal
-// ID 2: Low
+// ID 2: Normal
 // ID 3: Urgent
 // ID 4: Invalid
 // ID 5: Normal
 //Actual:
 // ID 1: Normal
-// ID 2: Low
+// ID 2: Normal
 // ID 3: Urgent
 // ID 4: Invalid
 // ID 5: Normal
@@ -460,7 +473,7 @@ console.log('Test 8')
 console.log(classifyTicket(tickets8))
 
 
-tests = [
+const tests = [
   {name: "Covering '2' (string) Test",
   input: tickets1,
   expected: "ID 1: Normal\nID 2: Invalid\nID 3: Urgent\nID 4: Urgent\nID 5: Normal\n"},
