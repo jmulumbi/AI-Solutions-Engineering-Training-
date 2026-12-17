@@ -22,6 +22,22 @@
 const t = [1,-2,4]
 t.push(5) // Adds a number to the end of the array 
 console.log(t)
-t.array.forEach(element => {
-    console.log(element)
+//forEach iterates through each element in the array
+//forEach calls the function for each of the items in the array, always passing the individual item as an arguement 
+t.forEach(index => {
+    console.log(index)
 });
+//In React it is preferable to use the method conacat, which create a new array with the added item. This ensures the original array is unchanged
+const x = [2,3,4]
+const y = x
+y.push(6)
+console.log(y === x)// Expected:True Actual:True 
+//concat returns a new array which contains the contents of the old array but with the new item 
+const r = x.concat(5)
+console.log(r === x) //Expected: False Actual: False 
+console.log(x,y,r) 
+//Expected: [ 2, 3, 4, 6 ] [ 2, 3, 4, 6 ] [ 2, 3, 4, 6, 5 ]
+//Actual: [ 2, 3, 4, 6 ] [ 2, 3, 4, 6 ] [ 2, 3, 4, 6, 5 ]
+
+//Map method 
+
