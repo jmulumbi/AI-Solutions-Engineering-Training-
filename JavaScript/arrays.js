@@ -40,4 +40,38 @@ console.log(x,y,r)
 //Actual: [ 2, 3, 4, 6 ] [ 2, 3, 4, 6 ] [ 2, 3, 4, 6, 5 ]
 
 //Map method 
+//Map creates a new array for which the function given as a parameter is used to create items 
 
+const q = [2,3,4,5,6,7,8]
+q1 = q.map(value => value * 2)
+console.log(q1)
+
+const [a,b,...c] = q
+console.log(a,b)
+console.log(c)
+
+//Sort Method
+//Sort sorts the elements of an array in place and returns a reference to the same array 
+//The default order is ascending, built upon converting elements into strings then comparing their sequences of UTF-16 code unit values 
+//To sort the elements without mutating the original array use toSorted()
+const months = ['Jan','Feb','March','April']
+const sortedMonths = months.sort()
+console.log(sortedMonths) // Expected Output: ["April","Feb","Jan","March"] Actual:[ 'April', 'Feb', 'Jan', 'March' ]
+console.log(sortedMonths === months) //Expected:True Actual: True
+
+//Filter 
+//Filter method creates a shallow copy of a portion of a given array, filtered down to just the elements from the given array that pass the test implemented by the provided function
+//Should return a truthly value to keep the element of the resulting array and a falsy value otherwise 
+// If no elements meet the test requirements an exmpty array is returned
+//Iterative method 
+const words = ["spray", "elite", "exuberant", "destruction", "present"];
+
+const result = words.filter(word => word.length > 5)
+console.log(result)
+
+function isBigEnough(value){
+    return value >= 10;
+}
+
+const filtered = [12, 5, 8, 130, 44].filter(isBigEnough)
+console.log(filtered)
