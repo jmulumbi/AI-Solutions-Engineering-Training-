@@ -160,31 +160,46 @@
 
 // console.log(test.every(isBelowThreshold))
 
+//Slice
+//Slice returns a shallow copy of a portion of an array into a new array object selected from start to end (end not included: non inclusive) where start and end represent the inded of items in that array. The original array will not be modifeid 
+
 
 
 //Block 2: Practical (80 min, MANDATORY)
 
 // Part A: Predict first (20 min). Write your predicted output in journal/day-03.md before running anything. Include errors.
 
-js
+
 // 1
 console.log([1, 2, 3].map(n => n * 2));
+//Expected: [2,4,6]
+//Actual: 
 console.log([1, 2, 3].map(n => { n * 2 }));
+//Expected: undefined/error 
+//Acual:[undefined,undefined, undefined ]
 
 // 2
 console.log([5, 1, 10].sort());
+//Exptected: [1,5,10]
+//Actual: [1,10,5]Becuase sort converts values to string then arranges them based on their UTF-8 codes 
 
 // 3
 console.log([1, 2, 3, 4].filter(n => n % 2));
+//Expected [2,4]
+//Actual  [1,3]
 
 // 4
 console.log([1, 2, 3].reduce((sum, n) => sum + n));
-console.log([].reduce((sum, n) => sum + n));
+//Expected: 6 
+//Acti
+// console.log([].reduce((sum, n) => sum + n));
+//Expected:[] 
+//Actual: TypeError: Reduce of empty array with no initial value
 
 // 5
 const a = [3, 1, 2];
 const b = a.slice().sort();
 const c = a.sort();
 console.log(a === c, a === b, a);
-
-Run them, then write a one-line reason for each mismatch.
+//Expected: True, False, [1,2,3]
+//Actual: True, False, [1,2,3]
