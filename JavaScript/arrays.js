@@ -173,7 +173,7 @@
 // 1
 console.log([1, 2, 3].map(n => n * 2));
 //Expected: [2,4,6]
-//Actual: 
+//Actual: [2,4,6]
 console.log([1, 2, 3].map(n => { n * 2 }));
 //Expected: undefined/error 
 //Acual:[undefined,undefined, undefined ]
@@ -181,7 +181,7 @@ console.log([1, 2, 3].map(n => { n * 2 }));
 // 2
 console.log([5, 1, 10].sort());
 //Exptected: [1,5,10]
-//Actual: [1,10,5]Becuase sort converts values to string then arranges them based on their UTF-8 codes 
+//Actual: [1,10,5] Reason: Becuase sort converts values to string then arranges them based on their UTF-8 codes 
 
 // 3
 console.log([1, 2, 3, 4].filter(n => n % 2));
@@ -191,7 +191,7 @@ console.log([1, 2, 3, 4].filter(n => n % 2));
 // 4
 console.log([1, 2, 3].reduce((sum, n) => sum + n));
 //Expected: 6 
-//Acti
+//Actual: 6 
 // console.log([].reduce((sum, n) => sum + n));
 //Expected:[] 
 //Actual: TypeError: Reduce of empty array with no initial value
@@ -203,3 +203,76 @@ const c = a.sort();
 console.log(a === c, a === b, a);
 //Expected: True, False, [1,2,3]
 //Actual: True, False, [1,2,3]
+
+// Part B: Build (60 min). Use this data:
+
+const tickets = [
+  { id: 1, category: "network", priority: 1, status: "open",   hoursOpen: 30 },
+  { id: 2, category: "billing", priority: 3, status: "closed", hoursOpen: 5 },
+  { id: 3, category: "network", priority: 2, status: "open",   hoursOpen: 12 },
+  { id: 4, category: "access",  priority: 4, status: "open",   hoursOpen: 48 },
+  { id: 5, category: "billing", priority: 1, status: "open",   hoursOpen: 3 },
+  { id: 6, category: "access",  priority: 2, status: "closed", hoursOpen: 20 },
+];
+
+// Write these four functions:
+// 1.openTickets(tickets) returns only the open tickets.
+function openTickets(tickets) {
+    if (!Array.isArray(tickets)){
+        return []
+    }
+    const open = tickets.filter((ticket) => ticket.status === "open")
+    return open
+}
+// console.log(openTickets(tickets))
+
+
+
+// countByCategory(tickets) returns an object like { network: 2, ... }. Use reduce.
+function countByCategory(tickets){
+    if (!Array.isArray(tickets)){
+        return {}
+    }
+    const countCategory = tickets.reduce((finalCategory,ticket) => {
+    finalCategory[ticket.category] = (finalCategory[ticket.category] || 0 ) + 1;
+    return finalCategory;
+},{});
+return countCategory
+}
+// console.log(countByCategory(tickets))
+
+
+// // console.log(countByCategory(tickets))
+// // JSON.stringify(tickets)
+// // averageHoursOpen(tickets) returns the average hoursOpen. Decide what an empty array should return, and write that decision as a comment.
+function averageHoursOpen(tickets){
+
+    //An empty array, an array equal to null or one that is undefined will return a message "Invalid Object Used"
+    if (!Array.isArray(tickets)||tickets === null || tickets === undefined || tickets.length === 0){
+        return "Invalid Object Used" 
+    }
+    const totalHours = tickets.reduce((total,ticket) => {
+        return total + ticket.hoursOpen
+    },0);
+    return totalHours/tickets.length
+}
+
+console.log(averageHoursOpen(tickets))
+
+
+
+// oldestOpen(tickets, n) returns the n open tickets that have been open longest, longest first.
+function oldestOpen(tickets,n){
+    if (!Array.isArray(tickets)){
+        return []
+    }
+    const ticketsArray = [...tickets]
+    // const sortedTickets = ticketsArray.sort((a,b) => b.hoursOpen - a.hoursOpen)
+    // return sortedTickets.slice(0,n)
+    const openArray = openTickets(tickets)
+    const oldestTickets = openArray.sort((a,b) => b.hoursOpen - a.hoursOpen)
+    return oldestTickets.slice(0,n)
+}
+console.log(oldestOpen(tickets,2))
+
+
