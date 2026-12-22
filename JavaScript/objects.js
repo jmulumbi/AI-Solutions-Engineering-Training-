@@ -77,6 +77,11 @@ console.log(person1.height)
 console.log(person1.displayName())
 
 
+//Nonexistent properties of an object have the value undefined (and not null).
+
+
+
+
 
 
 
@@ -99,7 +104,161 @@ console.log(person1.displayName())
 // fish.type = "Fishes";
 // fish.displayType(); // Logs: Fishes
 
+//Enumerating Properties
+//for...in loops. This method traverses all of the enumerable string properties of an object as well as its prototype chain
+//Object.keys(). This method returns an array with only the enumerable own string proeprties names 
+//Object.getOwnPropertyNames(). This method returns an array containing all the own string property names in the object, regardless if they are enumerable or not 
 
-const object = {
 
+
+//Deleting a property
+const myCar = {
+    color: "Black",
+    year: 2026,
+    brand: "Toyota"
 }
+delete myCar.brand
+console.log(myCar)
+
+//Destructuring syntax is a Javascript syntax that makes it possible to unpack the arrays or properties from objects into distinct variables 
+// const { a, b } = obj;
+// const { a: a1, b: b1 } = obj;
+// const { a: a1 = aDefault, b = bDefault } = obj;
+// const { a, b, ...rest } = obj;
+// const { a: a1, b: b1, ...rest } = obj;
+// const { [key]: a } = obj;
+
+// 1. Object shorthand creation + destructuring matching keys
+const a = 1;
+const b = 2;
+const c = 3;
+
+const obj1 = { a, b, c };
+console.log("obj1:", obj1); // { a: 1, b: 2, c: 3 }
+
+const { a: aFromObj, b: bFromObj, c: cFromObj } = obj1;
+console.log("destructured obj1:", aFromObj, bFromObj, cFromObj); // 1 2 3
+
+// 2. Object literal with custom property names + destructuring into variables
+const x = 10;
+const y = 20;
+const z = 30;
+
+const obj3 = { prop1: x, prop2: y, prop3: z };
+console.log("obj3:", obj3); // { prop1: 10, prop2: 20, prop3: 30 }
+
+const { prop1: first, prop2: second, prop3: third } = obj3;
+console.log("destructured obj3:", first, second, third); // 10 20 30
+
+
+//Rest Properties and Rest Elements
+//You can end a destructuring pattern with a rest property ...rest.
+//For objects it copies all enumerable own properties of the object that are already not picked off by the destructuring pattern into a new object called rest  x x
+const { atri, ...others } = { atri: 1, atri2: 3, atri3: 3 };
+console.log(others); // { b: 2, c: 3 }
+
+//Spread Syntax 
+//Spread syntax has no return value of its own 
+//It can be used when all elements from an object or array need to be included in a new array or object 
+
+const array = [1, 2, 3];
+const object = { ...array }; // { 0: 1, 1: 2, 2: 3 }
+
+// All primitives can be spread in objects. Only strings have enumerable own properties, and spreading anything else doesn't create properties on the new object.
+const object2 = { ...true, ..."test", ...10 };
+// { '0': 't', '1': 'e', '2': 's', '3': 't' }
+console.log(object2)
+
+// Spread in object literals
+// Copying and merging objects
+// You can use spread syntax to merge multiple objects into one new object.
+const ob = { foo: "bar", x: 42 };
+const ob1 = { foo: "bar", x: 42 };
+const ob2 = { bar: "baz", y: 13 };
+
+const mergedObj = { ...ob, ...ob1 ,...ob2};
+console.log(mergedObj)
+
+// { foo: "bar", x: 42, bar: "baz", y: 13 }
+// A single spread creates a shallow copy of the original object (but without non-enumerable properties and without copying the prototype), similar to copying an array.
+const clonedObj = { ...obj1 };
+// { foo: "bar", x: 42 }
+
+//JSON.parse()
+//JSON.parse() parses a JSON string, constructing the Javascript value or ibject describe by the string 
+
+//Description
+//JSON.parse() parseas a JSON string according to the JSON grammar, then evaluates the string as if its a JavaScript expression 
+
+//Return Value
+//The Object,Array,string,number,boolean or null value correspondng with the given JSON text 
+
+const json = '{"result":true, "count":42}';
+const p = JSON.parse(json);
+
+console.log(p.count);
+// Expected output: 42
+
+console.log(p.result);
+// Expected output: true
+
+//JSON.stringify()
+//JSON.stringify converts a JavaScript value to a JSON string
+//Description
+//JSON.stringify converts a value to the JSON notation that the value represents 
+
+console.log(JSON.stringify({ x: 5, y: 6 }));
+// Expected output: '{"x":5,"y":6}'
+console.log(
+  JSON.stringify([new Number(3), new String("false"), new Boolean(false)]),
+);
+// Expected output: '[3,"false",false]'
+
+console.log(JSON.stringify({ x: [10, undefined, function () {}, Symbol("")] }));
+// Expected output: '{"x":[10,null,null,null]}'
+
+console.log(JSON.stringify(new Date(2006, 0, 2, 15, 4, 5)));
+// Expected output (in UTC): '"2006-01-02T15:04:05.000Z"
+
+
+
+//Node Testing
+//A test passes if it finishes without throwing an erro and fails if any error is thrown 
+
+//node:test and node:assert are two separate tools that work together
+//node:test is the runner: It finds your tests, executes them one by one, catches any errors they throw, and prints a green check mark or red cross 
+//node:assert is the checker. Its job is to simply throw an AssertionError when a value does not match what you expected 
+
+//Every test takes two arguements: a human readable description and a callback function containing your checks 
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+test('describes what the code should do', () => {
+  // 1. Run your code
+  const result = 2 + 2;
+
+  // 2. Check the result (throws an error if false)
+  assert.strictEqual(result, 4);
+});
+
+/**
+ * Synchronous functions: Node runs the callback from top to bottom. If no line throws an error, the test passes.
+ * 
+ * Asynchronous functions: Add async before () => and await your promises. Node waits for the promise to finish before deciding if the test passed or failed.
+ *
+ * 
+ * If your function returns a single primitive
+ * Use assert.strictEqual(actual, expected). 
+ * Why?: Checks value and type 
+ * 
+ * 
+ * If your function returns an object or an array
+ * Use assert.deepStrictEqual(actual, expected). 
+ * Why?: strictEqual fails on { a: 1 } === { a: 1 } because they are two separate objects in memory. deepStrictEqual opens them up and checks every property inside.
+ * 
+ * If your function returns an intentional errot( invalud input)
+ * Use assert.throws(()=> fn(), expectedError)
+ *  
+ */
+
