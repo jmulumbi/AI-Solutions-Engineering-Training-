@@ -140,22 +140,22 @@ const { a: aFromObj, b: bFromObj, c: cFromObj } = obj1;
 console.log("destructured obj1:", aFromObj, bFromObj, cFromObj); // 1 2 3
 
 // 2. Object literal with custom property names + destructuring into variables
-const x = 10;
-const y = 20;
-const z = 30;
+// const x = 10;
+// const y = 20;
+// const z = 30;
 
-const obj3 = { prop1: x, prop2: y, prop3: z };
-console.log("obj3:", obj3); // { prop1: 10, prop2: 20, prop3: 30 }
+// const obj3 = { prop1: x, prop2: y, prop3: z };
+// console.log("obj3:", obj3); // { prop1: 10, prop2: 20, prop3: 30 }
 
-const { prop1: first, prop2: second, prop3: third } = obj3;
-console.log("destructured obj3:", first, second, third); // 10 20 30
+// const { prop1: first, prop2: second, prop3: third } = obj3;
+// console.log("destructured obj3:", first, second, third); // 10 20 30
 
 
 //Rest Properties and Rest Elements
 //You can end a destructuring pattern with a rest property ...rest.
 //For objects it copies all enumerable own properties of the object that are already not picked off by the destructuring pattern into a new object called rest  x x
-const { atri, ...others } = { atri: 1, atri2: 3, atri3: 3 };
-console.log(others); // { b: 2, c: 3 }
+// const { atri, ...others } = { atri: 1, atri2: 3, atri3: 3 };
+// console.log(others); // { b: 2, c: 3 }
 
 //Spread Syntax 
 //Spread syntax has no return value of its own 
@@ -172,12 +172,12 @@ console.log(object2)
 // Spread in object literals
 // Copying and merging objects
 // You can use spread syntax to merge multiple objects into one new object.
-const ob = { foo: "bar", x: 42 };
-const ob1 = { foo: "bar", x: 42 };
-const ob2 = { bar: "baz", y: 13 };
+// const ob = { foo: "bar", x: 42 };
+// const ob1 = { foo: "bar", x: 42 };
+// const ob2 = { bar: "baz", y: 13 };
 
-const mergedObj = { ...ob, ...ob1 ,...ob2};
-console.log(mergedObj)
+// const mergedObj = { ...ob, ...ob1 ,...ob2};
+// console.log(mergedObj)
 
 // { foo: "bar", x: 42, bar: "baz", y: 13 }
 // A single spread creates a shallow copy of the original object (but without non-enumerable properties and without copying the prototype), similar to copying an array.
@@ -193,14 +193,14 @@ const clonedObj = { ...obj1 };
 //Return Value
 //The Object,Array,string,number,boolean or null value correspondng with the given JSON text 
 
-const json = '{"result":true, "count":42}';
-const p = JSON.parse(json);
+// const json = '{"result":true, "count":42}';
+// const p = JSON.parse(json);
 
-console.log(p.count);
-// Expected output: 42
+// console.log(p.count);
+// // Expected output: 42
 
-console.log(p.result);
-// Expected output: true
+// console.log(p.result);
+// // Expected output: true
 
 //JSON.stringify()
 //JSON.stringify converts a JavaScript value to a JSON string
@@ -231,16 +231,16 @@ console.log(JSON.stringify(new Date(2006, 0, 2, 15, 4, 5)));
 
 //Every test takes two arguements: a human readable description and a callback function containing your checks 
 
-import test from 'node:test';
-import assert from 'node:assert/strict';
+// import test from 'node:test';
+// import assert from 'node:assert/strict';
 
-test('describes what the code should do', () => {
-  // 1. Run your code
-  const result = 2 + 2;
+// test('describes what the code should do', () => {
+//   // 1. Run your code
+//   const result = 2 + 2;
 
-  // 2. Check the result (throws an error if false)
-  assert.strictEqual(result, 4);
-});
+//   // 2. Check the result (throws an error if false)
+//   assert.strictEqual(result, 4);
+// });
 
 /**
  * Synchronous functions: Node runs the callback from top to bottom. If no line throws an error, the test passes.
@@ -262,3 +262,119 @@ test('describes what the code should do', () => {
  *  
  */
 
+const o = { a: 1, b: { c: 2 } };
+const copy = { ...o };
+copy.b.c = 99;
+console.log(o.b.c);
+//Expected: 99
+//Actual: 99
+
+// 2
+const { x, y = 5, ...others } = { x: 1, z: 3, w: 4 };
+console.log(x, y, others);
+//Expected: 1 , 5 , {z:3,w:4
+//Actua:1 5 { z: 3, w: 4 }
+console.log(JSON.stringify({ a: undefined, b: () => 1, c: NaN, d: [undefined] }));
+
+//Expected {"a":undefined, "b": () => 1, "c":NaN,"d":undefined}
+//Actual: {"c":null,"d":[null]} 
+// Mistake I Made: JSON doesnt have types for undefined, functions, or NaN so JSON.stringify normalizes them depending where they sit
+// a: undefined Object properties whose values are undefined are mitted completely 
+//b: () => 1 Functions inside objects are omitted completely 
+//c: NaN serialize as null 
+//d:[undefined] inside an array undefiend functions become null so array indices stay aligned
+
+
+
+// 4
+console.log(JSON.parse('{"n": 1}').n + JSON.parse('{"n": "1"}').n);
+console.log({n:"1"}.n)
+//Expected: {n:1} + {n:"1"}
+//Actual: 11 Mistake I made: I did not account for the .n which would access the value of 1 for both of the parsed dictonary 
+
+// 5
+const p = { name: "A" };
+function rename(obj) 
+{ 
+    obj.name = "B"; return obj; 
+}
+const q = rename(p);
+console.log(p.name, p === q);
+//Expected: B, true
+//Actual:B true
+
+
+// Part B: Build normalizeTicket(rawJson) (40 min). It takes a raw JSON string and returns always the same shape: { ok: true, value } or { ok: false, error }. Because it never changes shape, your callers never need to check what kind of thing came back.
+
+// Example inputs and expected behaviour:
+
+function normalizeTicket(json){
+    //Ideas 
+    //Destructuring: Giving the required keys values and dropping the others 
+    //Destructure First
+    let parsedText;
+    try {
+        parsedText = JSON.parse(json)
+    } catch (error) {
+        return {ok: false,error: "Invalid JSON FIle" }
+    }
+
+    if (Array.isArray(parsedText)|| parsedText === null || typeof parsedText !== 'object'){
+        return {ok: false,error: "Error" }
+    }
+
+    const {id, title, priority, tags} = parsedText
+
+    if (id === null|| id === ""){
+         return {ok: false,error: "Null and Empty Strings Present" }
+    }
+
+    const intID = Number(id)
+
+    if (intID !== Number.isInteger(intID)){
+         return {ok: false,error: "Invalid Integer " }
+    }
+}
+
+const test = `{
+    "id":"7",
+    "title":"  VPN down ",
+    "priority":"2",
+    "tags":["network"],
+    "extra":"x"
+}`
+
+console.log(normalizeTicket(`{
+    "id":"7",
+    "title":"  VPN down ",
+    "priority":"2",
+    "tags":["network"],
+    "extra":"x"
+}`
+))
+// console.log(normalizeTicket('Not JSON'))
+
+// // const { atri, ...others } = { atri: 1, atri2: 3, atri3: 3 };
+// // console.log(others); // { b: 2, c: 3 }
+
+// console.log(typeof test.id) //Should be number or numeric string,converted to a number 
+// console.log(typeof test.title) //Trimmed-Non Empty, At most 100 characters 
+// console.log(typeof test.priority) //Integer 1 to 5, as a number or numeric string 
+// console.log(typeof test.tags) //Optional array of strings,defaults to []
+// console.log(typeof test.extra)//removes 
+
+
+// for (keys in test ){
+//     console.log(test)
+// }
+
+// console.log(test)
+// console.log(JSON.parse(test))
+
+
+// normalizeTicket('{"id":"7","title":"  VPN down ","priority":"2","tags":["network"],"extra":"x"}')
+// // { ok: true, value: { id: 7, title: "VPN down", priority: 2, tags: ["network"] } }
+// // note: `extra` is dropped
+
+// normalizeTicket('not json')            // { ok: false, error: "..." }
+// normalizeTicket('{"id":1,"title":""}') // { ok: false, error: "..." }
